@@ -77,7 +77,7 @@ class ProductCrudFrame(ttk.Frame):
 
         # Botones principales
         button_frame = ttk.Frame(input_frame)
-        button_frame.grid(row=2, column=0, columnspan=4, pady=10)
+        button_frame.grid(row=3, column=0, columnspan=4, pady=10)
         
         # Comentar o eliminar estas líneas
         # self.create_button = ttk.Button(button_frame, text="Crear Variante", command=self.add_variant)
