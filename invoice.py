@@ -44,7 +44,7 @@ class InvoiceCrudFrame(ttk.Frame):
         button_frame = ttk.Frame(self)
         button_frame.pack(fill="x", padx=10, pady=5)
         ttk.Button(button_frame, text="Ver Detalles", command=self.view_invoice_details).pack(side=tk.LEFT, padx=5)
-        ttk.Button(button_frame, text="Editar Factura", command=self.edit_invoice).pack(side=tk.LEFT, padx=5)
+        #ttk.Button(button_frame, text="Editar Factura", command=self.edit_invoice).pack(side=tk.LEFT, padx=5)
         ttk.Button(button_frame, text="Eliminar Factura", command=self.remove_invoice).pack(side=tk.LEFT, padx=5)
         ttk.Button(button_frame, text="Recargar Lista", command=self.load_invoices).pack(side=tk.RIGHT)
 
@@ -245,17 +245,19 @@ class InvoiceDetailsWindow(tk.Toplevel):
         items_frame = ttk.LabelFrame(content_frame, text="Items Facturados")
         items_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Treeview para los items
-        self.items_tree = ttk.Treeview(items_frame, columns=('Producto', 'Cantidad', 'Precio', 'Subtotal'), show='headings')
+        # Treeview para los items (mostrar SKU y variante como en pedidos)
+        self.items_tree = ttk.Treeview(items_frame, columns=('SKU', 'Producto', 'Cantidad', 'Precio', 'Subtotal'), show='headings')
+        self.items_tree.heading('SKU', text='SKU')
         self.items_tree.heading('Producto', text='Producto')
         self.items_tree.heading('Cantidad', text='Cantidad')
         self.items_tree.heading('Precio', text='Precio Unitario')
         self.items_tree.heading('Subtotal', text='Subtotal')
         
-        self.items_tree.column('Producto', width=200)
+        self.items_tree.column('SKU', width=120)
+        self.items_tree.column('Producto', width=260)
         self.items_tree.column('Cantidad', width=100)
-        self.items_tree.column('Precio', width=100)
-        self.items_tree.column('Subtotal', width=100)
+        self.items_tree.column('Precio', width=120)
+        self.items_tree.column('Subtotal', width=120)
 
         # Scrollbar para los items
         scrollbar = ttk.Scrollbar(items_frame, orient="vertical", command=self.items_tree.yview)
@@ -265,11 +267,19 @@ class InvoiceDetailsWindow(tk.Toplevel):
         self.items_tree.pack(side="left", fill="both", expand=True, padx=5, pady=5)
         scrollbar.pack(side="right", fill="y")
 
-        # Llenar items
+        # Llenar items (con SKU y descripción incluyendo variantes)
         for item in invoice.get('items_facturados', []):
             subtotal = item['cantidad'] * item['precio_unitario_compra']
+            display_name = item.get('nombre_producto', '')
+            variant_chars = item.get('variant_characteristics') or item.get('characteristics') or {}
+            if isinstance(variant_chars, dict) and variant_chars:
+                parts = []
+                for k, v in variant_chars.items():
+                    parts.append(f"{k}: {v}")
+                display_name = f"{display_name} ({', '.join(parts)})"
             self.items_tree.insert('', tk.END, values=(
-                item['nombre_producto'],
+                item.get('sku', ''),
+                display_name,
                 item['cantidad'],
                 f"${item['precio_unitario_compra']:.2f}",
                 f"${subtotal:.2f}"
