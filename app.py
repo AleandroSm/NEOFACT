@@ -183,56 +183,63 @@ class MongoManager:
     # --- Métodos para VARIANTES DE PRODUCTOS ---
     
     def get_product_variants(self, product_id):
-        """Recupera todas las variantes de un producto específico."""
+        """Recupera todas las variantes embebidas de un producto específico."""
         from bson.objectid import ObjectId
-        return list(self.db.variantes.find({'producto_id': ObjectId(product_id)}))
-    
+        product = self.db.productos.find_one({'_id': ObjectId(product_id)}, {'variantes': 1})
+        return product.get('variantes', []) if product else []
+
+    def _ensure_variants_array(self, product_id):
+        from bson.objectid import ObjectId
+        self.db.productos.update_one({'_id': ObjectId(product_id), 'variantes': {'$exists': False}}, {'$set': {'variantes': []}})
+
     def create_product_variant(self, data):
-        """Crea una nueva variante de producto."""
+        """Inserta una variante dentro del array variantes del producto."""
         from bson.objectid import ObjectId
-        data['producto_id'] = ObjectId(data['producto_id'])
-        data['precio'] = float(data['precio'])
-        data['stock'] = int(data['stock'])
-        
-        # Verificar que el SKU no exista
-        if self.db.variantes.find_one({'sku': data['sku']}):
-            raise ValueError(f"El SKU '{data['sku']}' ya existe en otra variante")
-        
-        return self.db.variantes.insert_one(data)
-    
+        product_id = ObjectId(data['producto_id'])
+        self._ensure_variants_array(product_id)
+        variant_doc = {k: v for k, v in data.items() if k not in ['producto_id']}
+        variant_doc['_id'] = ObjectId()
+        variant_doc['precio'] = float(variant_doc['precio'])
+        variant_doc['stock'] = int(variant_doc['stock'])
+        # Unicidad de SKU dentro de todas las variantes (global simple)
+        existing = self.db.productos.find_one({'variantes.sku': variant_doc['sku']}, {'_id': 1})
+        if existing:
+            raise ValueError(f"El SKU '{variant_doc['sku']}' ya existe en otra variante")
+        self.db.productos.update_one({'_id': product_id}, {'$push': {'variantes': variant_doc}})
+        return {'inserted_id': variant_doc['_id']}
+
     def update_product_variant(self, variant_id, data):
-        """Actualiza una variante existente."""
+        """Actualiza una variante embebida por su _id dentro de productos.variantes."""
         from bson.objectid import ObjectId
-        if 'precio' in data:
-            data['precio'] = float(data['precio'])
-        if 'stock' in data:
-            data['stock'] = int(data['stock'])
-        
-        # Verificar que el SKU no exista en otra variante
-        if 'sku' in data:
-            existing = self.db.variantes.find_one({
-                'sku': data['sku'],
-                '_id': {'$ne': ObjectId(variant_id)}
-            })
+        update_fields = {k: v for k, v in data.items() if k not in ['producto_id']}
+        if 'precio' in update_fields:
+            update_fields['precio'] = float(update_fields['precio'])
+        if 'stock' in update_fields:
+            update_fields['stock'] = int(update_fields['stock'])
+        if 'sku' in update_fields:
+            existing = self.db.productos.find_one({'variantes.sku': update_fields['sku'], 'variantes._id': {'$ne': ObjectId(variant_id)}}, {'_id': 1})
             if existing:
-                raise ValueError(f"El SKU '{data['sku']}' ya existe en otra variante")
-        
-        return self.db.variantes.update_one(
-            {'_id': ObjectId(variant_id)},
-            {'$set': data}
+                raise ValueError(f"El SKU '{update_fields['sku']}' ya existe en otra variante")
+        return self.db.productos.update_one(
+            {'variantes._id': ObjectId(variant_id)},
+            {'$set': {f'variantes.$.{k}': v for k, v in update_fields.items()}}
         )
-    
+
     def delete_product_variant(self, variant_id):
-        """Elimina una variante por su ID."""
+        """Elimina una variante embebida del array variantes."""
         from bson.objectid import ObjectId
-        return self.db.variantes.delete_one({'_id': ObjectId(variant_id)})
-    
+        return self.db.productos.update_one(
+            {},
+            {'$pull': {'variantes': {'_id': ObjectId(variant_id)}}}
+        )
+
     def get_variant_by_characteristics(self, product_id, characteristics):
-        """Busca una variante específica por sus características."""
-        from bson.objectid import ObjectId
-        query = {'producto_id': ObjectId(product_id)}
-        query.update(characteristics)
-        return self.db.variantes.find_one(query)
+        """Busca una variante por características dentro del producto embebido."""
+        variants = self.get_product_variants(product_id)
+        for v in variants:
+            if all(str(v.get(k)) == str(val) for k, val in characteristics.items()):
+                return v
+        return None
 
     # --- Métodos para PEDIDOS ---
 
@@ -277,13 +284,14 @@ class MongoManager:
         # Calcular total final
         data['total_pagado'] = round(subtotal + data['impuestos'] + data['costo_envio'], 2)
         
-        # Decrementar el stock
+        # Decrementar el stock (variantes embebidas)
         for item in data['items']:
-            # Decrementar el stock en la colección 'productos' (¡Transacción crítica!)
-            self.db.productos.update_one(
-                {'_id': ObjectId(item['producto_id']), 'stock': {'$gte': item['cantidad']}},
-                {'$inc': {'stock': -item['cantidad']}}
-            )
+            # Si es variante, el campo 'producto_id' del item contiene el _id de la variante
+            if item.get('type') == 'variant' and item.get('producto_id'):
+                self.db.productos.update_one(
+                    {'variantes._id': ObjectId(item['producto_id'])},
+                    {'$inc': {'variantes.$.stock': -int(item['cantidad'])}}
+                )
         
         # (2) Insertar el pedido
         return self.db.pedidos.insert_one(data)
@@ -298,12 +306,13 @@ class MongoManager:
         order = self.db.pedidos.find_one({'_id': ObjectId(order_id)})
         
         if order and order['estado'] not in ['Cancelado', 'Entregado']:
-            # Restaurar stock antes de eliminar el documento
+            # Restaurar stock de variantes embebidas
             for item in order.get('items', []):
-                self.db.productos.update_one(
-                    {'_id': ObjectId(item['producto_id'])},
-                    {'$inc': {'stock': item['cantidad']}}
-                )
+                if item.get('type') == 'variant' and item.get('producto_id'):
+                    self.db.productos.update_one(
+                        {'variantes._id': ObjectId(item['producto_id'])},
+                        {'$inc': {'variantes.$.stock': int(item['cantidad'])}}
+                    )
         
         return self.db.pedidos.delete_one({'_id': ObjectId(order_id)})
 
