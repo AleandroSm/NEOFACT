@@ -223,20 +223,6 @@ class OrderCrudFrame(ttk.Frame):
         else:
             # Preparar datos para el combobox
             for p in products:
-                # Solo agregar productos que tengan variantes
-                variants = self.db_manager.get_product_variants(str(p['_id']))
-                if variants:
-                    # Agregar el producto base solo si tiene variantes
-                    key = f"{p['nombre']} (Producto Base)"
-                    product_names.append(key)
-                    self.products_data[key] = {
-                        'id': str(p['_id']),
-                        'sku': p.get('sku', 'N/A'),
-                        'nombre': p['nombre'],
-                        'precio': 0,  # Los productos base no tienen precio
-                        'type': 'product'
-                    }
-                
                 # Agregar las variantes del producto
                 variants = self.db_manager.get_product_variants(str(p['_id']))
                 for variant in variants:
