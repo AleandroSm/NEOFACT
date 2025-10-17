@@ -1,0 +1,455 @@
+{
+  "categorias": [
+    {
+      "_id": "65270c53d9e0724a1b0d2d40",
+      "nombre": "Electrónica",
+      "descripcion": "Dispositivos de audio, video e informática."
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d41",
+      "nombre": "Ropa",
+      "descripcion": "Todo tipo de vestimenta y accesorios."
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d42",
+      "nombre": "Libros",
+      "descripcion": "Ficción, no ficción y literatura."
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d43",
+      "nombre": "Hogar y Jardín",
+      "descripcion": "Muebles, decoración y herramientas de jardinería."
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d44",
+      "nombre": "Deportes",
+      "descripcion": "Equipo y vestimenta deportiva."
+    }
+  ],
+  "productos": [
+    {
+      "_id": "65270c53d9e0724a1b0d2d2c",
+      "sku": "AUR-WIRE-001",
+      "nombre": "Auriculares Inalámbricos Premium",
+      "descripcion": "Audio de alta fidelidad con cancelación de ruido.",
+      "precio_base": 700.00,
+      "categoria_id": "65270c53d9e0724a1b0d2d40",
+      "stock": 45,
+      "activo": true,
+      "imagenes": ["url_img_1", "url_img_2"],
+      "variantes": [
+        { "nombre": "Color", "valor": "Negro", "precio_ajuste": 0.00 },
+        { "nombre": "Color", "valor": "Blanco", "precio_ajuste": 20.00 }
+      ],
+      "fecha_creacion": "2025-08-01T08:00:00Z"
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d2d",
+      "sku": "TSH-COT-005",
+      "nombre": "Camiseta de Algodón Orgánico (Azul)",
+      "descripcion": "100% algodón, diseño clásico.",
+      "precio_base": 350.00,
+      "categoria_id": "65270c53d9e0724a1b0d2d41",
+      "stock": 120,
+      "activo": true,
+      "imagenes": ["url_img_3"],
+      "variantes": [
+        { "nombre": "Talla", "valor": "S", "precio_ajuste": 0.00 },
+        { "nombre": "Talla", "valor": "L", "precio_ajuste": 10.00 }
+      ],
+      "fecha_creacion": "2025-09-15T10:00:00Z"
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d2e",
+      "sku": "LIB-CIEN-GABO",
+      "nombre": "Cien Años de Soledad",
+      "descripcion": "Edición de bolsillo de la obra maestra.",
+      "precio_base": 180.00,
+      "categoria_id": "65270c53d9e0724a1b0d2d42",
+      "stock": 50,
+      "activo": true,
+      "imagenes": ["url_img_4"],
+      "variantes": [],
+      "fecha_creacion": "2025-07-20T12:00:00Z"
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d2f",
+      "sku": "CABLE-USB-005",
+      "nombre": "Cable USB-C Reforzado",
+      "descripcion": "Cable de 2 metros con trenzado de nylon.",
+      "precio_base": 75.00,
+      "categoria_id": "65270c53d9e0724a1b0d2d40",
+      "stock": 300,
+      "activo": true,
+      "imagenes": ["url_img_5"],
+      "variantes": [],
+      "fecha_creacion": "2025-10-01T14:00:00Z"
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d30",
+      "sku": "JARD-MANG-01",
+      "nombre": "Manguera Retráctil 20m",
+      "descripcion": "Manguera ligera ideal para jardinería.",
+      "precio_base": 550.00,
+      "categoria_id": "65270c53d9e0724a1b0d2d43",
+      "stock": 30,
+      "activo": true,
+      "imagenes": ["url_img_6"],
+      "variantes": [],
+      "fecha_creacion": "2025-09-05T09:00:00Z"
+    }
+  ],
+  "clientes": [
+    {
+      "_id": "65270c53d9e0724a1b0d2d0b",
+      "email": "carlos.gomez@example.com",
+      "nombre_completo": "Carlos Gómez",
+      "telefono": "+525512345678",
+      "fecha_registro": "2024-11-20T12:15:00Z",
+      "direcciones": [
+        { 
+          "tipo": "facturación",
+          "calle": "Calle de los Pinos, Edificio 5, Apto 2B",
+          "ciudad": "Ciudad de México",
+          "codigo_postal": "01000",
+          "pais": "MX",
+          "rfc": "GOMC851215ABC"
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d0c",
+      "email": "ana.lopez@mail.com",
+      "nombre_completo": "Ana López Martínez",
+      "telefono": "+528198765432",
+      "fecha_registro": "2025-02-10T09:30:00Z",
+      "direcciones": [
+        { 
+          "tipo": "envío",
+          "calle": "Av. Eugenio Garza Sada #100",
+          "ciudad": "Monterrey",
+          "codigo_postal": "64000",
+          "pais": "MX"
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d0d",
+      "email": "luis.perez@web.net",
+      "nombre_completo": "Luis Pérez Torres",
+      "telefono": "+523322110099",
+      "fecha_registro": "2025-05-01T14:00:00Z",
+      "direcciones": [
+        { 
+          "tipo": "facturación",
+          "calle": "Calle 10, #500, Colonia Centro",
+          "ciudad": "Guadalajara",
+          "codigo_postal": "44100",
+          "pais": "MX",
+          "rfc": "PERT900320DEF"
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d0e",
+      "email": "maria.rodriguez@corp.org",
+      "nombre_completo": "María Rodríguez Sáenz",
+      "telefono": "+526645544332",
+      "fecha_registro": "2024-10-05T10:00:00Z",
+      "direcciones": [
+        { 
+          "tipo": "envío",
+          "calle": "Blvd. Aguacaliente 2020",
+          "ciudad": "Tijuana",
+          "codigo_postal": "22010",
+          "pais": "MX"
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d0f",
+      "email": "javier.sanchez@gmail.com",
+      "nombre_completo": "Javier Sánchez Cruz",
+      "telefono": "+529987776655",
+      "fecha_registro": "2025-09-01T11:00:00Z",
+      "direcciones": [
+        { 
+          "tipo": "envío",
+          "calle": "Avenida Kukulkan KM 15",
+          "ciudad": "Cancún",
+          "codigo_postal": "77500",
+          "pais": "MX"
+        }
+      ]
+    }
+  ],
+  "pedidos": [
+    {
+      "_id": "65270c53d9e0724a1b0d2d2a",
+      "cliente_id": "65270c53d9e0724a1b0d2d0b",
+      "numero_pedido": "P-2025-00451",
+      "fecha_pedido": "2025-10-10T15:30:00Z",
+      "estado": "Entregado",
+      "metodo_pago": "Tarjeta de Crédito",
+      "total_pagado": 750.00,
+      "costo_envio": 50.00,
+      "impuestos": 100.00,
+      "subtotal": 600.00,
+      "direccion_envio": { 
+        "calle": "Calle de los Pinos, Edificio 5, Apto 2B",
+        "ciudad": "Ciudad de México",
+        "codigo_postal": "01000"
+      },
+      "items": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2c",
+          "sku": "AUR-WIRE-001",
+          "nombre_producto": "Auriculares Inalámbricos Premium",
+          "cantidad": 1,
+          "precio_unitario_compra": 700.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d2b",
+      "cliente_id": "65270c53d9e0724a1b0d2d0c",
+      "numero_pedido": "P-2025-00452",
+      "fecha_pedido": "2025-10-11T10:00:00Z",
+      "estado": "Enviado",
+      "metodo_pago": "PayPal",
+      "total_pagado": 406.00,
+      "costo_envio": 50.00,
+      "impuestos": 56.00,
+      "subtotal": 300.00,
+      "direccion_envio": { 
+        "calle": "Av. Eugenio Garza Sada #100",
+        "ciudad": "Monterrey",
+        "codigo_postal": "64000"
+      },
+      "items": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2d",
+          "sku": "TSH-COT-005",
+          "nombre_producto": "Camiseta de Algodón Orgánico (Azul)",
+          "cantidad": 1,
+          "precio_unitario_compra": 350.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d23",
+      "cliente_id": "65270c53d9e0724a1b0d2d0d",
+      "numero_pedido": "P-2025-00453",
+      "fecha_pedido": "2025-10-12T09:00:00Z",
+      "estado": "Procesando",
+      "metodo_pago": "Transferencia Bancaria",
+      "total_pagado": 380.00,
+      "costo_envio": 20.00,
+      "impuestos": 30.00,
+      "subtotal": 330.00,
+      "direccion_envio": { 
+        "calle": "Calle 10, #500, Colonia Centro",
+        "ciudad": "Guadalajara",
+        "codigo_postal": "44100"
+      },
+      "items": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2e",
+          "sku": "LIB-CIEN-GABO",
+          "nombre_producto": "Cien Años de Soledad",
+          "cantidad": 2,
+          "precio_unitario_compra": 180.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d24",
+      "cliente_id": "65270c53d9e0724a1b0d2d0e",
+      "numero_pedido": "P-2025-00454",
+      "fecha_pedido": "2025-10-12T11:00:00Z",
+      "estado": "Cancelado",
+      "metodo_pago": "Tarjeta de Débito",
+      "total_pagado": 160.00,
+      "costo_envio": 0.00,
+      "impuestos": 10.00,
+      "subtotal": 150.00,
+      "direccion_envio": { 
+        "calle": "Blvd. Aguacaliente 2020",
+        "ciudad": "Tijuana",
+        "codigo_postal": "22010"
+      },
+      "items": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2f",
+          "sku": "CABLE-USB-005",
+          "nombre_producto": "Cable USB-C Reforzado",
+          "cantidad": 2,
+          "precio_unitario_compra": 75.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d25",
+      "cliente_id": "65270c53d9e0724a1b0d2d0f",
+      "numero_pedido": "P-2025-00455",
+      "fecha_pedido": "2025-10-13T16:00:00Z",
+      "estado": "Pendiente de Pago",
+      "metodo_pago": "OXXO Pay",
+      "total_pagado": 638.00,
+      "costo_envio": 50.00,
+      "impuestos": 88.00,
+      "subtotal": 500.00,
+      "direccion_envio": { 
+        "calle": "Avenida Kukulkan KM 15",
+        "ciudad": "Cancún",
+        "codigo_postal": "77500"
+      },
+      "items": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d30",
+          "sku": "JARD-MANG-01",
+          "nombre_producto": "Manguera Retráctil 20m",
+          "cantidad": 1,
+          "precio_unitario_compra": 550.00
+        }
+      ]
+    }
+  ],
+  "facturas": [
+    {
+      "_id": "65270c53d9e0724a1b0d2d31",
+      "numero_factura": "F-2025-00145",
+      "pedido_id": "65270c53d9e0724a1b0d2d2a",
+      "cliente_id": "65270c53d9e0724a1b0d2d0b",
+      "fecha_emision": "2025-10-12T10:00:00Z",
+      "datos_fiscales_cliente": {
+        "nombre_receptor": "Carlos Gómez",
+        "rfc_receptor": "GOMC851215ABC",
+        "uso_cfdi": "G03 - Gastos en general"
+      },
+      "monto_base": 600.00,
+      "impuestos_detalles": [
+        { "nombre": "IVA (16%)", "tasa": 0.16, "monto": 100.00 }
+      ],
+      "total_facturado": 750.00,
+      "estado_pago": "Pagada",
+      "items_facturados": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2c",
+          "sku": "AUR-WIRE-001",
+          "nombre_producto": "Auriculares Inalámbricos Premium",
+          "cantidad": 1,
+          "precio_unitario": 700.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d32",
+      "numero_factura": "F-2025-00146",
+      "pedido_id": "65270c53d9e0724a1b0d2d2b",
+      "cliente_id": "65270c53d9e0724a1b0d2d0c",
+      "fecha_emision": "2025-10-13T11:00:00Z",
+      "datos_fiscales_cliente": {
+        "nombre_receptor": "Ana López Martínez",
+        "rfc_receptor": "LOAM950525JKL",
+        "uso_cfdi": "G01 - Adquisición de mercancía"
+      },
+      "monto_base": 300.00,
+      "impuestos_detalles": [
+        { "nombre": "IVA (16%)", "tasa": 0.16, "monto": 56.00 }
+      ],
+      "total_facturado": 406.00,
+      "estado_pago": "Pagada",
+      "items_facturados": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2d",
+          "sku": "TSH-COT-005",
+          "nombre_producto": "Camiseta de Algodón Orgánico (Azul)",
+          "cantidad": 1,
+          "precio_unitario": 350.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d33",
+      "numero_factura": "F-2025-00147",
+      "pedido_id": "65270c53d9e0724a1b0d2d23",
+      "cliente_id": "65270c53d9e0724a1b0d2d0d",
+      "fecha_emision": "2025-10-15T10:00:00Z",
+      "datos_fiscales_cliente": {
+        "nombre_receptor": "Luis Pérez Torres",
+        "rfc_receptor": "PERT900320DEF",
+        "uso_cfdi": "G03 - Gastos en general"
+      },
+      "monto_base": 330.00,
+      "impuestos_detalles": [
+        { "nombre": "IVA (16%)", "tasa": 0.16, "monto": 30.00 }
+      ],
+      "total_facturado": 380.00,
+      "estado_pago": "Pagada",
+      "items_facturados": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2e",
+          "sku": "LIB-CIEN-GABO",
+          "nombre_producto": "Cien Años de Soledad",
+          "cantidad": 2,
+          "precio_unitario": 180.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d34",
+      "numero_factura": "F-2025-00148",
+      "pedido_id": "65270c53d9e0724a1b0d2d24",
+      "cliente_id": "65270c53d9e0724a1b0d2d0e",
+      "fecha_emision": "2025-10-14T12:00:00Z",
+      "datos_fiscales_cliente": {
+        "nombre_receptor": "María Rodríguez Sáenz",
+        "rfc_receptor": "ROSM750101QWE",
+        "uso_cfdi": "P01 - Por definir"
+      },
+      "monto_base": 150.00,
+      "impuestos_detalles": [
+        { "nombre": "IVA (16%)", "tasa": 0.16, "monto": 10.00 }
+      ],
+      "total_facturado": 160.00,
+      "estado_pago": "Pagada",
+      "items_facturados": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d2f",
+          "sku": "CABLE-USB-005",
+          "nombre_producto": "Cable USB-C Reforzado",
+          "cantidad": 2,
+          "precio_unitario": 75.00
+        }
+      ]
+    },
+    {
+      "_id": "65270c53d9e0724a1b0d2d35",
+      "numero_factura": "F-2025-00149",
+      "pedido_id": "65270c53d9e0724a1b0d2d25",
+      "cliente_id": "65270c53d9e0724a1b0d2d0f",
+      "fecha_emision": "2025-10-15T15:00:00Z",
+      "datos_fiscales_cliente": {
+        "nombre_receptor": "Javier Sánchez Cruz",
+        "rfc_receptor": "SACJ800808TRE",
+        "uso_cfdi": "G03 - Gastos en general"
+      },
+      "monto_base": 500.00,
+      "impuestos_detalles": [
+        { "nombre": "IVA (16%)", "tasa": 0.16, "monto": 88.00 }
+      ],
+      "total_facturado": 638.00,
+      "estado_pago": "Pendiente",
+      "items_facturados": [
+        {
+          "producto_id": "65270c53d9e0724a1b0d2d30",
+          "sku": "JARD-MANG-01",
+          "nombre_producto": "Manguera Retráctil 20m",
+          "cantidad": 1,
+          "precio_unitario": 550.00
+        }
+      ]
+    }
+  ]
+}
